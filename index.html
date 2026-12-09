@@ -22,9 +22,13 @@ const tabs=[15,22,108,125,157];
 tabs.forEach((v,i)=>{let b=document.createElement('button');b.textContent=['Aorta wstępująca','Łuk aorty','Aorta piersiowa','Aorta brzuszna','Gałęzie końcowe'][i];b.onclick=()=>start(N[v]);$('nav').append(b)});
 function render(){
  V=[];W=H=0;let route=path(sel);
+ let previousLeaf;
  function layout(n,d){
  V.push(n);n.x=d*268;n.d=d;W=Math.max(W,n.x+214);
- let a=openSet.has(n.id)?kids(n):[];if(a.length){a.forEach(k=>layout(k,d+1));n.y=(a[0].y+a.at(-1).y)/2}else{n.y=H;H+=80}}
+ let a=openSet.has(n.id)?kids(n):[];if(a.length){a.forEach(k=>layout(k,d+1));n.y=(a[0].y+a.at(-1).y)/2}else{
+  if(previousLeaf && previousLeaf.p!==n.p) H+=40;
+  n.y=H;H+=80;previousLeaf=n
+ }}
  layout(root,0);H-=16;
  let lines='',cards='';
  for(let n of V){
